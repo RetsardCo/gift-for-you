@@ -1,0 +1,52 @@
+name = "christmas-post-office"
+main = "worker/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[vars]
+APP_ORIGIN = "https://christmas-post-office.workers.dev"
+PUBLIC_BASE_URL = "https://christmas-post-office.workers.dev"
+TURNSTILE_SITE_KEY = ""
+
+# Preview / Local Development D1 & R2 Bindings
+[[d1_databases]]
+binding = "DB"
+database_name = "christmas-post-office-preview"
+database_id = "REPLACE_WITH_PREVIEW_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "christmas-post-office-media-preview"
+
+# Scheduled cleanup every 6 hours (expired drafts, expired gifts, orphaned R2 uploads)
+[triggers]
+crons = ["0 */6 * * *"]
+
+# Isolated Production Environment (deploy with: npx wrangler deploy --env production)
+[env.production]
+name = "christmas-post-office-prod"
+
+[env.production.vars]
+APP_ORIGIN = "https://christmaspostoffice.example"
+PUBLIC_BASE_URL = "https://christmaspostoffice.example"
+TURNSTILE_SITE_KEY = ""
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "christmas-post-office-prod"
+database_id = "REPLACE_WITH_PROD_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[env.production.r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "christmas-post-office-media-prod"
+
+[env.production.triggers]
+crons = ["0 */6 * * *"]

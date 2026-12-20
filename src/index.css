@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  /* Soft Pastel Pinoy Holiday Palette (gentle on the eyes, warm & cozy) */
+  --cpo-canvas: #f3ece6;
+  --cpo-canvas-subtle: #ebe1d8;
+  --cpo-surface: #fffdfb;
+  --cpo-parchment: #efe5dc;
+  --cpo-ink: #3a2d28;
+  --cpo-ink-muted: #726059;
+  --cpo-ink-faint: #98857d;
+  --cpo-border: rgba(74, 55, 48, 0.12);
+  --cpo-border-strong: rgba(74, 55, 48, 0.22);
+
+  /* Accent Tokens (10% budget) */
+  --cpo-crimson: #c85868;
+  --cpo-crimson-hover: #b24757;
+  --cpo-forest: #4c7c65;
+  --cpo-forest-hover: #3d6652;
+  --cpo-brass: #cfa153;
+  --cpo-indigo: #595ea8;
+  --cpo-midnight: #1e2724;
+  --cpo-midnight-surface: #27332f;
+
+  /* Semantic */
+  --cpo-success: #4c7c65;
+  --cpo-warning: #b37a32;
+  --cpo-error: #b83b54;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-letter: "Lora", Georgia, serif;
+  --font-signature: "Caveat", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--cpo-ink);
+    background-color: var(--cpo-canvas);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-letter-serif {
+    font-family: var(--font-serif-letter);
+  }
+
+  .font-signature {
+    font-family: var(--font-signature);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cpo-crimson);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle tactile stationery backgrounds */
+.paper-warm-cream {
+  background-color: #fbf7ef;
+  background-image:
+    radial-gradient(rgba(139, 108, 66, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(235, 224, 204, 0.25) 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+.paper-linen-ivory {
+  background-color: #f8f5ef;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(28, 25, 23, 0.018) 0px,
+      rgba(28, 25, 23, 0.018) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+.paper-winter-parchment {
+  background-color: #f2ece0;
+  background-image: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.55), transparent 60%);
+}
+
+.paper-pine-frost {
+  background-color: #f2f5f3;
+  background-image: linear-gradient(180deg, rgba(30, 70, 53, 0.03) 0%, rgba(255, 255, 255, 0.5) 100%);
+}
+
+.paper-midnight-velvet {
+  background-color: #161f2b;
+  color: #f4efe6;
+}
+
+/* Perforated postage stamp edge utility */
+.stamp-perforated {
+  border: 2px dashed rgba(28, 25, 23, 0.24);
+}
+
+/* Wind-Up Holiday Music Box & Secret Box smooth compositor animations */
+@keyframes spin-analog {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes musicbox-key-turn {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(180deg) scaleY(0.86);
+  }
+}
+
+@keyframes musicbox-cylinder-roll {
+  from {
+    background-position: 0px 0px;
+  }
+  to {
+    background-position: 0px 28px;
+  }
+}
+
+@keyframes chime-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes secret-bubble-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-5px) rotate(-0.6deg);
+  }
+  52% {
+    transform: translateY(-7px) rotate(1deg);
+  }
+  60% {
+    transform: translateY(-4px) rotate(-0.8deg);
+  }
+  70% {
+    transform: translateY(-2px) rotate(0deg);
+  }
+}
+
+@keyframes secret-emblem-wiggle {
+  0%,
+  66%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  72% {
+    transform: translateY(-5px) rotate(-4deg) scale(1.03);
+  }
+  78% {
+    transform: translateY(-6px) rotate(4deg) scale(1.04);
+  }
+  84% {
+    transform: translateY(-4px) rotate(-3deg) scale(1.02);
+  }
+  91% {
+    transform: translateY(-2px) rotate(2deg) scale(1.01);
+  }
+}
+
+.animate-spin-vinyl {
+  animation: spin-analog 5.5s linear infinite;
+}
+
+.animate-spin-key {
+  animation: spin-analog 3.2s linear infinite;
+}
+
+.animate-cylinder-roll {
+  animation: musicbox-cylinder-roll 1.35s linear infinite;
+}
+
+.animate-chime-bar-1 {
+  animation: chime-wave 0.9s ease-in-out infinite;
+}
+
+.animate-chime-bar-2 {
+  animation: chime-wave 0.72s ease-in-out 0.18s infinite;
+}
+
+.animate-chime-bar-3 {
+  animation: chime-wave 0.84s ease-in-out 0.36s infinite;
+}
+
+.animate-secret-bubble {
+  animation: secret-bubble-float 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-secret-emblem {
+  animation: secret-emblem-wiggle 4.4s ease-in-out infinite;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
