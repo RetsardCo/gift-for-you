@@ -58,7 +58,7 @@ async function requestJson<T>(
   if (!headers.has('Content-Type') && options.body && typeof options.body === 'string') {
     headers.set('Content-Type', 'application/json');
   }
-  headers.set('X-Requested-With', 'ChristmasPostOffice');
+  headers.set('X-Requested-With', 'GiftForYou');
   if (bearerToken) {
     headers.set('Authorization', `Bearer ${bearerToken}`);
   }
@@ -406,7 +406,7 @@ export async function uploadInboxContributionPhoto(
       headers: {
         'Content-Type': mimeType,
         'X-Upload-Token': photoUploadToken,
-        'X-Requested-With': 'ChristmasPostOffice',
+        'X-Requested-With': 'GiftForYou',
       },
       body: file,
       credentials: 'include',
@@ -427,7 +427,7 @@ export async function uploadInboxContributionPhoto(
 
 export async function fetchInboxOwnerPhotoBlobUrl(publicId: string, photoUrl: string): Promise<string> {
   const token = getInMemoryInboxToken(publicId);
-  const headers = new Headers({ 'X-Requested-With': 'ChristmasPostOffice' });
+  const headers = new Headers({ 'X-Requested-With': 'GiftForYou' });
   if (token) headers.set('Authorization', `Bearer ${token}`);
   const res = await fetch(photoUrl, { headers, credentials: 'include' });
   if (!res.ok) {
@@ -588,7 +588,7 @@ export async function uploadRoomGiftPhoto(
       headers: {
         'Content-Type': mimeType,
         'X-Upload-Token': photoUploadToken,
-        'X-Requested-With': 'ChristmasPostOffice',
+        'X-Requested-With': 'GiftForYou',
       },
       body: file,
       credentials: 'include',

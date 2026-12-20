@@ -1,8 +1,8 @@
-# Christmas Post Office (Gift For You)
+# Gift For You
 
-Christmas Post Office accepts a handwritten letter, optional keepsake photos, and a music box track, wraps them in an interactive 3D gift scene, and gates private content on the server until December 25 or a chosen `unlock_at` UTC timestamp. Requests before release return HTTP `423 Locked`.
+Gift For You accepts a handwritten letter, optional keepsake photos, and a music box track, wraps them in an interactive 3D gift scene, and gates private content on the server until December 25 or a chosen `unlock_at` UTC timestamp. Requests before release return HTTP `423 Locked`.
 
-Live deployment: https://christmas-post-office.retsardco.workers.dev
+Live deployment: https://gift-for-you.retsardco.workers.dev
 
 ![Gift For You social preview](public/og-banner.png)
 
@@ -59,10 +59,10 @@ See `wrangler.toml` and `09_CLOUDFLARE_DEPLOYMENT_RUNBOOK.md` for full environme
 
 ```bash
 # 1. Create a D1 database and set database_id in wrangler.toml
-npx wrangler d1 create christmas-post-office
+npx wrangler d1 create gift-for-you
 
 # 2. Apply SQL migrations remotely
-npx wrangler d1 migrations apply christmas-post-office --remote
+npx wrangler d1 migrations apply gift-for-you --remote
 
 # 3. Set required Worker secret (never commit .dev.vars)
 npx wrangler secret put OWNER_TOKEN_PEPPER

@@ -13,7 +13,7 @@ import { computeGiftExpirationIso, getDefaultChristmasDate, localDateTimeToUtcIs
 const PORT = 3000;
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, '.data');
-const DB_PATH = path.join(DATA_DIR, 'christmas-post-office.sqlite');
+const DB_PATH = path.join(DATA_DIR, 'gift-for-you.sqlite');
 const R2_LOCAL_DIR = path.join(DATA_DIR, 'r2-objects');
 const MIGRATIONS_DIR = path.join(ROOT, 'migrations');
 
@@ -377,11 +377,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Christmas Post Office running on http://localhost:${PORT}`);
+    console.log(`Gift For You running on http://localhost:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start Christmas Post Office server:', err);
+  console.error('Failed to start Gift For You server:', err);
   process.exit(1);
 });

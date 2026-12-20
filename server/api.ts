@@ -372,7 +372,7 @@ export function createApiApp(deps: ApiDependencies) {
       if (origin && !isOriginAllowed(c, deps.config.appOrigin)) {
         return null;
       }
-      if (!origin && requestedWith !== 'ChristmasPostOffice') {
+      if (!origin && requestedWith !== 'GiftForYou') {
         return null;
       }
     }

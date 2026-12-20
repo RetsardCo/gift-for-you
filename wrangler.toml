@@ -1,4 +1,4 @@
-name = "christmas-post-office"
+name = "gift-for-you"
 main = "worker/index.ts"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
@@ -10,44 +10,44 @@ not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
 
 [vars]
-APP_ORIGIN = "https://christmas-post-office.retsardco.workers.dev"
-PUBLIC_BASE_URL = "https://christmas-post-office.retsardco.workers.dev"
+APP_ORIGIN = "https://gift-for-you.retsardco.workers.dev"
+PUBLIC_BASE_URL = "https://gift-for-you.retsardco.workers.dev"
 TURNSTILE_SITE_KEY = ""
 
 # D1 Database Binding (also provides chunked media storage fallback when R2 is unset)
 [[d1_databases]]
 binding = "DB"
-database_name = "christmas-post-office"
-database_id = "ac4fde2d-230d-42f7-a356-81c8fc31a61b"
+database_name = "gift-for-you"
+database_id = "372d1c8d-9d9e-4148-b644-50552670d771"
 migrations_dir = "migrations"
 
 # Optional private R2 bucket binding (uncomment after enabling R2 in the Cloudflare Dashboard)
 # [[r2_buckets]]
 # binding = "MEDIA_BUCKET"
-# bucket_name = "christmas-post-office-media-preview"
+# bucket_name = "gift-for-you-media"
 
-# Scheduled cleanup every 6 hours (expired drafts, expired gifts, orphaned R2 uploads)
+# Scheduled cleanup every 6 hours (expired drafts, expired gifts, orphaned uploads)
 [triggers]
 crons = ["0 */6 * * *"]
 
 # Isolated Production Environment (deploy with: npx wrangler deploy --env production)
 [env.production]
-name = "christmas-post-office-prod"
+name = "gift-for-you-prod"
 
 [env.production.vars]
-APP_ORIGIN = "https://christmaspostoffice.example"
-PUBLIC_BASE_URL = "https://christmaspostoffice.example"
+APP_ORIGIN = "https://gift-for-you.example"
+PUBLIC_BASE_URL = "https://gift-for-you.example"
 TURNSTILE_SITE_KEY = ""
 
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "christmas-post-office-prod"
+database_name = "gift-for-you-prod"
 database_id = "REPLACE_WITH_PROD_D1_DATABASE_ID"
 migrations_dir = "migrations"
 
 [[env.production.r2_buckets]]
 binding = "MEDIA_BUCKET"
-bucket_name = "christmas-post-office-media-prod"
+bucket_name = "gift-for-you-media-prod"
 
 [env.production.triggers]
 crons = ["0 */6 * * *"]

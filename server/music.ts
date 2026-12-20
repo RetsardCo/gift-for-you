@@ -78,7 +78,7 @@ async function safeUpstreamJson<T>(urlStr: string, timeoutMs = 4500): Promise<T 
       headers: {
         Accept: 'application/json',
         'Accept-Language': 'en-US,en;q=0.9',
-        'User-Agent': 'ChristmasPostOffice/1.0',
+        'User-Agent': 'GiftForYou/1.0',
       },
       signal: controller.signal,
     });

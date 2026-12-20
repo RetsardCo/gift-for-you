@@ -1,6 +1,6 @@
 # Asset & Media Licenses
 
-All visual, 3D, and audio assets used by **Christmas Post Office** are 100% original or procedurally generated with zero third-party copyrighted material:
+All visual, 3D, and audio assets used by **Gift For You** are 100% original or procedurally generated with zero third-party copyrighted material:
 
 | Asset | Type | Origin / License | Notes |
 | --- | --- | --- | --- |
