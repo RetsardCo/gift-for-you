@@ -10,20 +10,21 @@ not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
 
 [vars]
-APP_ORIGIN = "https://christmas-post-office.workers.dev"
-PUBLIC_BASE_URL = "https://christmas-post-office.workers.dev"
+APP_ORIGIN = "https://christmas-post-office.retsardco.workers.dev"
+PUBLIC_BASE_URL = "https://christmas-post-office.retsardco.workers.dev"
 TURNSTILE_SITE_KEY = ""
 
-# Preview / Local Development D1 & R2 Bindings
+# D1 Database Binding (also provides chunked media storage fallback when R2 is unset)
 [[d1_databases]]
 binding = "DB"
-database_name = "christmas-post-office-preview"
-database_id = "REPLACE_WITH_PREVIEW_D1_DATABASE_ID"
+database_name = "christmas-post-office"
+database_id = "ac4fde2d-230d-42f7-a356-81c8fc31a61b"
 migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "MEDIA_BUCKET"
-bucket_name = "christmas-post-office-media-preview"
+# Optional private R2 bucket binding (uncomment after enabling R2 in the Cloudflare Dashboard)
+# [[r2_buckets]]
+# binding = "MEDIA_BUCKET"
+# bucket_name = "christmas-post-office-media-preview"
 
 # Scheduled cleanup every 6 hours (expired drafts, expired gifts, orphaned R2 uploads)
 [triggers]
